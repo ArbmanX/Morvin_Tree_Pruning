@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morvin Tree Pruning — Certified Arborist, Bucks County PA</title>
+  <meta name="description" content="ISA-certified arborist serving Bucks County, PA. Expert tree pruning, removal, and preservation by Jack Morvin, PD-2343A.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#faf8f3',
+            'warm-white': '#fffef9',
+            'warm-ivory': '#fff9ef',
+            charcoal: '#2c2c2c',
+            sage: '#7a9e7e',
+            'dark-sage': '#4a6b4e',
+            'light-sage': '#9dc49e',
+            gold: '#b8962e',
+            'light-gold': '#e8c84a',
+            bark: '#3d2b1f',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Montserrat', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Alpine.js with Intersect + Collapse plugins (plugins must load before Alpine) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: clip;
+    }
+    body {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      color: #2c2c2c;
+      background: #faf8f3;
+      margin: 0;
+      overflow-x: clip;
+    }
+
+    /* Skip to content */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 16px;
+      z-index: 9999;
+      padding: 8px 16px;
+      background: #b8962e;
+      color: #fff;
+      font-weight: 500;
+      border-radius: 0 0 8px 8px;
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* Focus ring */
+    :focus-visible {
+      outline: 2px solid #b8962e;
+      outline-offset: 2px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #faf8f3; }
+    ::-webkit-scrollbar-thumb { background: #7a9e7e; border-radius: 3px; }
+
+    /* Hero video area */
+    .hero-video-zone {
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-video-zone .thumb-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center center;
+      filter: brightness(1.15);
+    }
+    .hero-video-zone .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.25) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .hero-play-btn {
+      z-index: 5;
+    }
+
+    /* Hero overlay */
+    .hero-overlay-content {
+      background: linear-gradient(to bottom, rgba(44,44,44,0) 0%, rgba(44,44,44,0.35) 28%, rgba(44,44,44,0.82) 60%, #2c2c2c 100%);
+    }
+
+    /* Desktop keyframe slideshow */
+    #desktopKeyframeSlideshow {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      display: none;
+    }
+    #desktopKeyframeSlideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    /* Desktop hero video */
+    #desktopVideoWrap {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    #desktopHeroVideo {
+      max-width: min(640px, 72vw);
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      box-shadow: 0 8px 48px rgba(0,0,0,0.65);
+    }
+
+    /* Hero media buttons (play / sound) */
+    .hero-media-btns {
+      position: absolute;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 15;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .hero-media-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 3px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(0,0,0,0.38);
+      backdrop-filter: blur(6px);
+      color: white;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .hero-media-btn:hover {
+      background: rgba(0,0,0,0.6);
+      border-color: rgba(255,255,255,0.65);
+    }
+
+    /* Bottom hero nav */
+    .hero-nav-link {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .hero-nav-link:hover {
+      border-bottom-color: rgba(255,255,255,0.6);
+    }
+
+    /* Overline */
+    .overline {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #b8962e;
+    }
+    .gold-line {
+      width: 48px;
+      height: 1px;
+      background: #b8962e;
+      margin: 1.25rem 0;
+    }
+
+    /* Credential badge */
+    .credential-badge {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #4a6b4e;
+      border: 1px solid rgba(122,158,126,0.35);
+      border-radius: 2px;
+      padding: 0.3rem 0.65rem;
+      background: rgba(122,158,126,0.05);
+    }
+
+    /* Drop cap */
+    .drop-cap::first-letter {
+      float: left;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 5.5rem;
+      line-height: 0.75;
+      padding-right: 12px;
+      padding-top: 8px;
+      color: #4a6b4e;
+      font-weight: 700;
+    }
+
+    /* Bento grid */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 280px 240px;
+      gap: 16px;
+    }
+    .bento-grid .card-lg { grid-column: span 2; }
+    .service-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+    .service-card .card-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .service-card:hover .card-bg { transform: scale(1.06); }
+    .service-card .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.05) 100%);
+      transition: background 0.4s;
+    }
+    .service-card:hover .card-overlay {
+      background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.08) 60%, rgba(0,0,0,0.02) 100%);
+    }
+    .service-card .card-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      z-index: 2;
+    }
+
+    /* Gallery scattered */
+    .gallery-item {
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .gallery-item.polaroid {
+      background: #fff;
+      padding: 8px 8px 32px;
+      border-radius: 2px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+    }
+    .gallery-item.polaroid img {
+      border-radius: 0;
+    }
+
+    /* Testimonial quote mark */
+    .quote-mark {
+      position: absolute;
+      top: -20px;
+      left: -10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 12rem;
+      line-height: 1;
+      color: #7a9e7e;
+      opacity: 0.12;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Glass card for lead form */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(184,150,46,0.15);
+    }
+    .glass-card .svc-btn {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 0.45rem 0.5rem;
+      border: 1px solid rgba(44,44,44,0.12);
+      border-radius: 6px;
+      color: rgba(44,44,44,0.6);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+      line-height: 1.2;
+    }
+    .glass-card .svc-btn:hover {
+      border-color: rgba(184,150,46,0.4);
+      color: #2c2c2c;
+    }
+    .glass-card .svc-btn.selected {
+      border-color: #b8962e;
+      background: rgba(184,150,46,0.1);
+      color: #b8962e;
+      font-weight: 600;
+    }
+
+    /* Floating label input */
+    .float-field {
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .float-field input,
+    .float-field textarea {
+      width: 100%;
+      padding: 12px 0 8px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    .float-field input:focus,
+    .float-field textarea:focus {
+      border-bottom-color: #b8962e;
+    }
+    .float-field label {
+      position: absolute;
+      left: 0;
+      top: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      pointer-events: none;
+      transition: all 0.3s;
+    }
+    .float-field input:focus ~ label,
+    .float-field input:not(:placeholder-shown) ~ label,
+    .float-field textarea:focus ~ label,
+    .float-field textarea:not(:placeholder-shown) ~ label {
+      top: -10px;
+      font-size: 11px;
+      color: #b8962e;
+      letter-spacing: 1px;
+    }
+
+    /* Stats section clip-path */
+    .stats-section {
+      position: relative;
+      background: #7a9e7e;
+    }
+    .stats-section::before,
+    .stats-section::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: #faf8f3;
+    }
+    .stats-section::before {
+      top: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 0%, 0 100%);
+    }
+    .stats-section::after {
+      bottom: 0;
+      clip-path: polygon(0 100%, 100% 0%, 100% 100%, 0 100%);
+    }
+
+    /* Blog card */
+    .blog-card {
+      border-top: 3px solid #b8962e;
+      background: #fff;
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+    }
+
+    /* Mobile bottom bar */
+    .mobile-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #2c2c2c;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Reveal animation targets */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+
+    /* Mobile fixed header */
+    @media (max-width: 768px) {
+      .mobile-fixed-header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 9998;
+      }
+      .mobile-fixed-header .header-video {
+        width: 100%;
+        background-size: cover;
+        background-position: center center;
+        position: relative;
+        transition: height 0.25s ease-out;
+        overflow: hidden;
+      }
+      .mobile-fixed-header .header-nav {
+        background: rgba(44,44,44,0.97);
+        backdrop-filter: blur(8px);
+      }
+      .page-wrapper {
+        padding-top: calc(30px + 56.25vw + 36px);
+      }
+      .hero-video-zone { display: none; }
+      .bento-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+      }
+      .bento-grid .service-card { height: 220px; }
+      .bento-grid .card-lg { grid-column: span 1; }
+      .stats-section::before,
+      .stats-section::after {
+        height: 24px;
+      }
+    }
+    @media (max-width: 1024px) and (min-width: 769px) {
+      .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: 240px 240px 240px;
+      }
+      .bento-grid .card-lg { grid-column: span 1; }
+    }
+    @media (max-width: 480px) {
+      .bento-grid .service-card { height: 200px; }
+    }
+
+    /* prefers-reduced-motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal-up, .reveal-left, .reveal-right, .reveal-scale {
+        opacity: 1;
+        transform: none;
+      }
+      .hero-video-zone video { display: none; }
+    }
+
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+      70% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+      100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+    }
+
+    /* Ken Burns slideshow */
+    @keyframes kb-zoom-in-tl {
+      from { transform: scale(1) translate(0,0); }
+      to   { transform: scale(1.15) translate(-3%,-3%); }
+    }
+    @keyframes kb-zoom-in-tr {
+      from { transform: scale(1) translate(0,0); }
+      to   { transform: scale(1.15) translate(3%,-3%); }
+    }
+    @keyframes kb-zoom-in-bl {
+      from { transform: scale(1) translate(0,0); }
+      to   { transform: scale(1.15) translate(-3%,3%); }
+    }
+    @keyframes kb-zoom-out-tl {
+      from { transform: scale(1.15) translate(-3%,-3%); }
+      to   { transform: scale(1) translate(0,0); }
+    }
+    @keyframes kb-zoom-out-tr {
+      from { transform: scale(1.15) translate(3%,-3%); }
+      to   { transform: scale(1) translate(0,0); }
+    }
+    @keyframes kb-zoom-out-bl {
+      from { transform: scale(1.15) translate(3%,3%); }
+      to   { transform: scale(1) translate(0,0); }
+    }
+    .kb-zoom-in-tl  { animation: kb-zoom-in-tl  6s ease-in-out forwards; }
+    .kb-zoom-in-tr  { animation: kb-zoom-in-tr  6s ease-in-out forwards; }
+    .kb-zoom-in-bl  { animation: kb-zoom-in-bl  6s ease-in-out forwards; }
+    .kb-zoom-out-tl { animation: kb-zoom-out-tl 6s ease-in-out forwards; }
+    .kb-zoom-out-tr { animation: kb-zoom-out-tr 6s ease-in-out forwards; }
+    .kb-zoom-out-bl { animation: kb-zoom-out-bl 6s ease-in-out forwards; }
+    #keyframeSlideshow {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      overflow: hidden;
+      display: none;
+    }
+    #keyframeSlideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    #desktopKeyframeSlideshow {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      display: none;
+    }
+    #desktopKeyframeSlideshow img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+  </style>
+</head>
+
+<body x-data="mtpApp()" @keydown.escape.window="mobileMenuOpen = false">
+
+  <!-- Skip to content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <div class="page-wrapper">
+
+  <!-- ============================================
+       HERO (desktop only)
+       ============================================ -->
+  <section class="hero-video-zone relative min-h-screen hidden md:block">
+    <!-- Desktop keyframe slideshow background -->
+    <div id="desktopKeyframeSlideshow">
+      <img id="dkfImgA" src="" alt="Tree care">
+      <img id="dkfImgB" src="" alt="Tree care">
+    </div>
+    <div class="vignette"></div>
+
+    <!-- Desktop hero video (shown on play) -->
+    <div id="desktopVideoWrap">
+      <video id="desktopHeroVideo"
+             src="video/morvin-intro.mp4"
+             playsinline preload="metadata">
+      </video>
+    </div>
+
+    <!-- Play + Sound buttons -->
+    <div class="hero-media-btns" id="heroMediaBtns">
+      <button class="hero-media-btn" id="desktopPlayBtn" onclick="desktopPlay()">
+        <svg style="width:14px;height:14px;" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Play
+      </button>
+      <button class="hero-media-btn" id="desktopSoundBtn" onclick="desktopSound()">
+        <svg id="deskSoundIcon" style="width:14px;height:14px;" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+        Sound
+      </button>
+    </div>
+
+    <!-- Emergency bar with logo and brand name -->
+    <div class="absolute top-0 left-0 right-0 z-50 bg-gold/95 text-charcoal">
+      <div class="relative flex items-center justify-between px-4 py-2 md:px-6">
+        <!-- Left: logo + emergency -->
+        <div class="flex items-center gap-2">
+          <img src="images/logo-tree-only.svg" alt="" style="height:22px;width:auto;">
+          <span class="font-sans font-medium uppercase tracking-[0.12em]" style="font-size:0.5rem;">24/7 Emergency Services</span>
+        </div>
+        <!-- Center: brand name -->
+        <div class="absolute left-1/2 -translate-x-1/2 pointer-events-none">
+          <span class="font-serif font-semibold tracking-wide" style="font-size:0.95rem;">Morvin Tree Pruning</span>
+        </div>
+        <!-- Right: phone -->
+        <a href="tel:2156808829" class="font-sans font-medium uppercase tracking-[0.12em] rounded-sm border border-charcoal/40 px-2 py-0.5 transition-colors hover:bg-charcoal hover:text-gold" style="font-size:0.5rem;">215-680-8829</a>
+      </div>
+    </div>
+
+    <!-- Hero overlay with content -->
+    <div class="relative md:absolute md:bottom-0 md:left-0 md:right-0 z-10 md:h-[60%]">
+      <div class="hero-overlay-content h-full px-6 md:px-8 flex flex-col justify-center">
+        <div class="max-w-3xl mx-auto w-full">
+          <p class="overline mb-3">Bucks County, Pennsylvania</p>
+          <h1 class="font-serif text-white leading-[1.05] mb-0">
+            <span class="text-[2.2rem] md:text-[2.6rem] lg:text-[3rem] font-bold italic">Providing Aesthetic, Health &amp;</span><br>
+            <span class="text-[2.2rem] md:text-[2.6rem] lg:text-[3rem] font-bold italic">Failure Mitigation Services to</span><br>
+            <span class="text-[2.2rem] md:text-[2.6rem] lg:text-[3rem] font-bold italic"><span class="text-sage">Trees</span> of All Sizes</span>
+          </h1>
+          <div class="gold-line"></div>
+          <p class="text-white/60 text-sm leading-relaxed mb-5 font-sans font-light max-w-xl">
+            Certified arborist care rooted in science and shaped by artistry. Serving homeowners, property managers, and municipalities across Bucks County.
+          </p>
+          <a href="#contact" class="inline-block bg-sage hover:bg-dark-sage text-white font-sans font-medium text-xs tracking-wider uppercase px-7 py-3.5 rounded transition-colors duration-300 cursor-pointer" @click.prevent="scrollTo('contact')">
+            Request a Consultation
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nav bar -->
+    <div id="heroDesktopNav" class="hidden md:block" style="position:absolute;bottom:0;left:0;right:0;z-index:20;">
+      <!-- Wave overlay above nav -->
+      <svg id="navWaveSvg" class="block w-full" viewBox="0 0 1440 40" preserveAspectRatio="none" style="height:28px;">
+        <defs>
+          <linearGradient id="navWaveGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2c2c2c" stop-opacity="0"/>
+            <stop offset="60%" stop-color="#2c2c2c" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#2c2c2c" stop-opacity="0.8"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,28 C240,8 480,36 720,20 C960,4 1200,32 1440,16 L1440,40 L0,40 Z" fill="url(#navWaveGrad)"/>
+      </svg>
+      <div class="bg-charcoal/80 backdrop-blur-sm">
+        <nav class="flex items-center justify-center gap-8 px-6 py-3 mx-auto" aria-label="Primary navigation">
+          <a href="#services" class="hero-nav-link font-sans text-white/70 hover:text-white cursor-pointer" @click.prevent="scrollTo('services')">Services</a>
+          <a href="#gallery" class="hero-nav-link font-sans text-white/70 hover:text-white cursor-pointer" @click.prevent="scrollTo('gallery')">Our Work</a>
+          <a href="#credentials" class="hero-nav-link font-sans text-white/70 hover:text-white cursor-pointer" @click.prevent="scrollTo('credentials')">About</a>
+          <a href="#testimonials" class="hero-nav-link font-sans text-white/70 hover:text-white cursor-pointer" @click.prevent="scrollTo('testimonials')">Reviews</a>
+          <a href="#insights" class="hero-nav-link font-sans text-white/70 hover:text-white cursor-pointer" @click.prevent="scrollTo('insights')">Insights</a>
+          <a href="#contact" class="hero-nav-link font-sans text-sage hover:text-white cursor-pointer" @click.prevent="scrollTo('contact')">Free Estimate</a>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile hero content -->
+  <div class="md:hidden px-6 pt-3 pb-3" style="background:linear-gradient(to bottom,#2c2c2c 0%,#1a2e1c 40%,#243326 100%);">
+    <p class="overline mb-2">Bucks County, Pennsylvania</p>
+    <h1 class="font-serif text-white leading-[1.05] mb-0">
+      <span class="text-[1.5rem] font-bold italic">Providing Aesthetic, Health &amp;</span><br>
+      <span class="text-[1.5rem] font-bold italic">Failure Mitigation Services to</span><br>
+      <span class="text-[1.5rem] font-bold italic"><span class="text-sage">Trees</span> of All Sizes</span>
+    </h1>
+    <div class="gold-line" style="margin:0.75rem 0;"></div>
+    <p class="text-white/60 text-xs leading-relaxed mb-2 font-sans font-light max-w-xl">
+      Certified arborist care rooted in science and shaped by artistry. Serving homeowners, property managers, and municipalities across Bucks County.
+    </p>
+    <a href="#contact" class="inline-block bg-sage hover:bg-dark-sage text-white font-sans font-medium text-xs tracking-wider uppercase px-7 py-3 rounded transition-colors duration-300 cursor-pointer" @click.prevent="scrollTo('contact')">
+      Request a Consultation
+    </a>
+  </div>
+
+  <!-- ============================================
+       LEAD FORM — Floating card between hero and content
+       ============================================ -->
+  <section class="relative z-20 px-4 md:px-6 pb-16 hidden">
+    <div class="mx-auto max-w-2xl glass-card rounded-2xl p-6 md:p-8 shadow-xl" x-data="{ heroService: selectedService }">
+      <!-- Overline -->
+      <p class="overline mb-2">Request a Service</p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold italic text-charcoal mb-5">Get a Free Estimate</h2>
+
+      <!-- Service selection grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-5">
+        <template x-for="svc in allServices" :key="svc">
+          <button type="button"
+                  class="svc-btn"
+                  :class="{ 'selected': heroService === svc }"
+                  @click="heroService = svc"
+                  x-text="svc">
+          </button>
+        </template>
+      </div>
+
+      <!-- Form fields in a row -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <input type="text"
+               placeholder="Your Name"
+               aria-label="Your name"
+               autocomplete="name"
+               x-model="lead.name"
+               class="w-full px-3 py-2.5 bg-white border border-charcoal/12 rounded-lg font-sans text-sm font-light text-charcoal placeholder:text-charcoal/35 focus:border-gold focus:ring-1 focus:ring-gold/30 outline-none transition-colors">
+        <input type="tel"
+               placeholder="Phone Number"
+               aria-label="Phone number"
+               autocomplete="tel"
+               x-model="lead.phone"
+               class="w-full px-3 py-2.5 bg-white border border-charcoal/12 rounded-lg font-sans text-sm font-light text-charcoal placeholder:text-charcoal/35 focus:border-gold focus:ring-1 focus:ring-gold/30 outline-none transition-colors">
+        <input type="email"
+               placeholder="Email (optional)"
+               aria-label="Email address"
+               autocomplete="email"
+               x-model="lead.email"
+               class="w-full px-3 py-2.5 bg-white border border-charcoal/12 rounded-lg font-sans text-sm font-light text-charcoal placeholder:text-charcoal/35 focus:border-gold focus:ring-1 focus:ring-gold/30 outline-none transition-colors">
+      </div>
+
+      <!-- Submit -->
+      <button type="button"
+              class="w-full sm:w-auto bg-sage hover:bg-dark-sage text-white font-sans font-medium text-xs tracking-wider uppercase px-8 py-3.5 rounded-lg transition-colors duration-300 cursor-pointer"
+              @click="submitHeroForm(heroService)">
+        Request a Consultation
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================
+       MAIN CONTENT
+       ============================================ -->
+  <main id="main-content">
+
+    <!-- ============================================
+         SERVICES
+         ============================================ -->
+    <section id="services" class="pt-10 pb-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-warm-white" aria-label="Our services">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-14 reveal-up">
+          <p class="overline mb-3">Services</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-charcoal leading-tight">Our Expertise</h2>
+        </div>
+        <div class="bento-grid">
+          <template x-for="(svc, idx) in services" :key="idx">
+            <div class="service-card reveal-scale" :class="{ 'card-lg': idx < 2 }">
+              <div class="card-bg" :style="'background-image: url(' + svc.image + ')'"></div>
+              <div class="card-overlay"></div>
+              <div class="card-content">
+                <p class="text-gold text-[10px] tracking-[3px] uppercase font-sans mb-1" x-text="svc.kicker"></p>
+                <h3 class="text-white font-serif text-xl sm:text-2xl font-semibold italic" x-text="svc.title"></h3>
+                <p class="text-white/60 text-xs font-sans mt-1 hidden sm:block" x-text="svc.desc"></p>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         C.A.S.H. PRUNING FRAMEWORK
+         ============================================ -->
+    <section id="cash" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-cream" aria-label="C.A.S.H. pruning framework"
+             x-data="{ openPillar: null }">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-6 reveal-up">
+          <p class="overline mb-3">Our Framework</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-charcoal leading-tight">C.A.S.H. Pruning</h2>
+        </div>
+        <div class="max-w-3xl mb-14 reveal-up">
+          <p class="text-charcoal/70 text-sm sm:text-base leading-relaxed font-sans font-light">
+            We believe in a goal-oriented approach to tree care. By clearly defining objectives, we make targeted pruning decisions that benefit both you and your tree. These four pillars cover nearly all pruning objectives and help ensure efficient, consistent communication&mdash;while saving you money.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Containment -->
+          <div class="reveal-up bg-white rounded-xl shadow-sm ring-1 ring-charcoal/5 overflow-hidden transition-shadow hover:shadow-md">
+            <button class="w-full text-left px-6 py-5 flex items-center gap-4 cursor-pointer"
+                    @click="openPillar = openPillar === 'c' ? null : 'c'"
+                    :aria-expanded="openPillar === 'c'">
+              <span class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0">
+                <span class="font-serif text-2xl font-bold italic text-sage">C</span>
+              </span>
+              <div class="flex-1">
+                <h3 class="font-serif text-xl font-semibold italic text-charcoal">Containment</h3>
+                <p class="text-charcoal/50 text-xs font-sans font-light mt-0.5">Growth management &amp; space compatibility</p>
+              </div>
+              <svg class="w-5 h-5 text-charcoal/30 transition-transform duration-300" :class="openPillar === 'c' && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div x-show="openPillar === 'c'" x-collapse>
+              <div class="px-6 pb-6 border-t border-charcoal/5 pt-4">
+                <p class="text-charcoal/60 text-sm font-sans font-light mb-3">Key considerations we evaluate:</p>
+                <ul class="space-y-2 text-charcoal/60 text-sm font-sans font-light">
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Is the tree's growth rate and size compatible with its available space?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>What structures or infrastructure might the tree impact?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Is it affecting vehicle passage, walkways, lawn mowing, or neighboring property?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Is it overpowering nearby vegetation through root competition or shading?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aesthetics -->
+          <div class="reveal-up bg-white rounded-xl shadow-sm ring-1 ring-charcoal/5 overflow-hidden transition-shadow hover:shadow-md">
+            <button class="w-full text-left px-6 py-5 flex items-center gap-4 cursor-pointer"
+                    @click="openPillar = openPillar === 'a' ? null : 'a'"
+                    :aria-expanded="openPillar === 'a'">
+              <span class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0">
+                <span class="font-serif text-2xl font-bold italic text-sage">A</span>
+              </span>
+              <div class="flex-1">
+                <h3 class="font-serif text-xl font-semibold italic text-charcoal">Aesthetics</h3>
+                <p class="text-charcoal/50 text-xs font-sans font-light mt-0.5">Curb appeal &amp; visual form</p>
+              </div>
+              <svg class="w-5 h-5 text-charcoal/30 transition-transform duration-300" :class="openPillar === 'a' && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div x-show="openPillar === 'a'" x-collapse>
+              <div class="px-6 pb-6 border-t border-charcoal/5 pt-4">
+                <p class="text-charcoal/60 text-sm font-sans font-light mb-3">Key considerations we evaluate:</p>
+                <ul class="space-y-2 text-charcoal/60 text-sm font-sans font-light">
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Is the tree enhancing the curb appeal and value of your property?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Which shape should it be trained into&mdash;Vase, Pyramidal, Oval, Conical, Columnar, Weeping, Spreading?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Is the tree better suited for a natural appearance or a tight, manicured look?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>What is the primary viewing angle or vantage point for this tree?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Safety -->
+          <div class="reveal-up bg-white rounded-xl shadow-sm ring-1 ring-charcoal/5 overflow-hidden transition-shadow hover:shadow-md">
+            <button class="w-full text-left px-6 py-5 flex items-center gap-4 cursor-pointer"
+                    @click="openPillar = openPillar === 's' ? null : 's'"
+                    :aria-expanded="openPillar === 's'">
+              <span class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0">
+                <span class="font-serif text-2xl font-bold italic text-sage">S</span>
+              </span>
+              <div class="flex-1">
+                <h3 class="font-serif text-xl font-semibold italic text-charcoal">Safety</h3>
+                <p class="text-charcoal/50 text-xs font-sans font-light mt-0.5">Risk mitigation &amp; failure prevention</p>
+              </div>
+              <svg class="w-5 h-5 text-charcoal/30 transition-transform duration-300" :class="openPillar === 's' && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div x-show="openPillar === 's'" x-collapse>
+              <div class="px-6 pb-6 border-t border-charcoal/5 pt-4">
+                <p class="text-charcoal/60 text-sm font-sans font-light mb-3">Key considerations we evaluate:</p>
+                <ul class="space-y-2 text-charcoal/60 text-sm font-sans font-light">
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>What targets (people, structures, vehicles, utilities) lie within the tree's potential danger zone?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>What is the value of those targets?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Where are the structural weak points in the tree?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>How is the tree likely to respond during storms or severe weather?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Health -->
+          <div class="reveal-up bg-white rounded-xl shadow-sm ring-1 ring-charcoal/5 overflow-hidden transition-shadow hover:shadow-md">
+            <button class="w-full text-left px-6 py-5 flex items-center gap-4 cursor-pointer"
+                    @click="openPillar = openPillar === 'h' ? null : 'h'"
+                    :aria-expanded="openPillar === 'h'">
+              <span class="w-12 h-12 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0">
+                <span class="font-serif text-2xl font-bold italic text-sage">H</span>
+              </span>
+              <div class="flex-1">
+                <h3 class="font-serif text-xl font-semibold italic text-charcoal">Health</h3>
+                <p class="text-charcoal/50 text-xs font-sans font-light mt-0.5">Tree vitality &amp; long-term wellness</p>
+              </div>
+              <svg class="w-5 h-5 text-charcoal/30 transition-transform duration-300" :class="openPillar === 'h' && 'rotate-180'" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+            </button>
+            <div x-show="openPillar === 'h'" x-collapse>
+              <div class="px-6 pb-6 border-t border-charcoal/5 pt-4">
+                <p class="text-charcoal/60 text-sm font-sans font-light mb-3">Key considerations we evaluate:</p>
+                <ul class="space-y-2 text-charcoal/60 text-sm font-sans font-light">
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Are dead, dying, or diseased branches present that could harbor pests or pathogens?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Has excess canopy density created a shaded, humid microclimate inside the tree?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Does the tree carry more biomass than its roots and leaves can support?</li>
+                  <li class="flex items-start gap-2"><span class="text-sage mt-1 flex-shrink-0">&bull;</span>Has past improper pruning contributed to current stress?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         PHILOSOPHY
+         ============================================ -->
+    <section id="philosophy" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-cream" aria-label="Our philosophy">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-14 reveal-up">
+          <p class="overline mb-3">Philosophy</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-charcoal leading-tight">Our Approach</h2>
+        </div>
+
+        <!-- Drop cap paragraph -->
+        <div class="max-w-3xl reveal-up">
+          <p class="drop-cap text-charcoal/80 text-base sm:text-lg leading-relaxed font-sans font-light mb-16">
+            Every cut should have a reason. Cuts without purpose can have an extremely negative effect on a tree. At Morvin Tree Pruning, we approach each specimen as both a living organism and a structural system&mdash;a one-of-a-kind masterpiece. Our methods are grounded in the strictest interpretations of ANSI A300 pruning standards, weekly training with Board Certified Master Arborists, and 15 years of field observation. We don't just trim branches. We read the tree's biology, assess its biomechanics, and make precise, goal-oriented cuts that honor its natural architecture while safeguarding the people and property below.
+          </p>
+        </div>
+
+        <!-- Principles -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 mt-8">
+          <div class="reveal-left">
+            <span class="font-serif text-6xl font-bold italic text-sage/20 leading-none block mb-2">I</span>
+            <h3 class="font-serif text-2xl font-semibold italic text-charcoal mb-3">Rooted in Science</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              Every pruning decision begins with an understanding of tree biology, wood decay patterns, and compartmentalization. We follow ISA best management practices and the strictest interpretations of ANSI A300 standards, reinforced through weekly educational meetings with Board Certified Master Arborist Monika D. Buczko of Redwood Consulting Arborists.
+            </p>
+          </div>
+          <div class="reveal-up">
+            <span class="font-serif text-6xl font-bold italic text-sage/20 leading-none block mb-2">II</span>
+            <h3 class="font-serif text-2xl font-semibold italic text-charcoal mb-3">Shaped by Artistry</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              Science provides the rules; artistry guides the eye. We prune for form, light, and beauty&mdash;enhancing the natural architecture that makes each species distinctive. These unique and living structures are each a one-of-a-kind masterpiece that increases property value when properly cared for.
+            </p>
+          </div>
+          <div class="reveal-right">
+            <span class="font-serif text-6xl font-bold italic text-sage/20 leading-none block mb-2">III</span>
+            <h3 class="font-serif text-2xl font-semibold italic text-charcoal mb-3">Guided by Integrity</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              We have seen tree companies use fear and intimidation to manipulate customers into unnecessary removals. We will never do that. Our systematic tree risk assessment uses sound metrics to ensure these magnificent structures remain in our urban forest whenever possible. If a tree can be saved, we will tell you.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-bleed canopy divider -->
+    <div class="canopy-divider relative w-full h-[40vh] lg:h-[50vh] overflow-hidden reveal-scale" aria-hidden="true">
+      <img src="images/morvin-canopy.jpg"
+           alt=""
+           class="w-full h-full object-cover"
+           loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-b from-cream via-transparent to-cream"></div>
+    </div>
+
+    <!-- ============================================
+         VIDEO SHOWCASE
+         ============================================ -->
+    <section id="video-showcase" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-cream" aria-label="Video showcase">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="mb-10 reveal-up">
+          <p class="overline mb-3">See the Difference</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-charcoal leading-tight">Our Work in Action</h2>
+        </div>
+
+        <!-- Wistia embed -->
+        <div class="reveal-scale rounded-xl overflow-hidden shadow-2xl ring-1 ring-charcoal/10">
+          <div class="relative w-full" style="padding-bottom: 56.25%;">
+            <iframe src="https://fast.wistia.net/embed/iframe/jwi7cknl1h"
+                    title="Meet Jack Morvin - ISA Certified Arborist"
+                    allow="autoplay; fullscreen"
+                    allowfullscreen
+                    class="absolute inset-0 w-full h-full"
+                    loading="lazy">
+            </iframe>
+          </div>
+        </div>
+
+        <p class="mt-6 font-sans text-sm text-charcoal/50 italic reveal-up">
+          Meet Jack Morvin &mdash; ISA Certified Arborist, Bucks County PA
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================
+         STATS BAR
+         ============================================ -->
+    <section class="stats-section py-20 lg:py-24 px-6 lg:px-16 xl:px-24" aria-label="Company statistics">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 text-center">
+          <div class="reveal-up" x-intersect.once="$el.dataset.counted = 'true'">
+            <span class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold italic text-gold block stat-number" data-target="15">0</span>
+            <span class="font-serif text-3xl sm:text-4xl font-bold italic text-gold">+</span>
+            <p class="font-sans text-white/80 text-xs sm:text-sm tracking-wider uppercase mt-2">Years Experience</p>
+          </div>
+          <div class="reveal-up">
+            <span class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold italic text-gold block stat-number" data-target="500">0</span>
+            <span class="font-serif text-3xl sm:text-4xl font-bold italic text-gold">+</span>
+            <p class="font-sans text-white/80 text-xs sm:text-sm tracking-wider uppercase mt-2">Trees Serviced</p>
+          </div>
+          <div class="reveal-up">
+            <span class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold italic text-gold block stat-number" data-target="50">0</span>
+            <span class="font-serif text-3xl sm:text-4xl font-bold italic text-gold">+</span>
+            <p class="font-sans text-white/80 text-xs sm:text-sm tracking-wider uppercase mt-2">Five-Star Reviews</p>
+          </div>
+          <div class="reveal-up">
+            <span class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold italic text-gold block stat-number" data-target="100">0</span>
+            <span class="font-serif text-3xl sm:text-4xl font-bold italic text-gold">%</span>
+            <p class="font-sans text-white/80 text-xs sm:text-sm tracking-wider uppercase mt-2">Honesty Guaranteed</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         GALLERY
+         ============================================ -->
+    <section id="gallery" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-cream overflow-hidden" aria-label="Work gallery">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-14 reveal-up">
+          <p class="overline mb-3">Portfolio</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-charcoal leading-tight">Our Work</h2>
+        </div>
+
+        <!-- Scattered gallery -->
+        <div class="relative" style="min-height: 800px;">
+          <!-- Row 1 -->
+          <div class="flex flex-wrap gap-6 lg:gap-8 justify-center items-start mb-8">
+            <div class="gallery-item polaroid reveal-left w-[280px] sm:w-[320px] -rotate-2">
+              <img src="images/work-1.jpg" alt="Canopy management on mature oak, before and after" class="w-full h-52 object-cover" loading="lazy">
+              <p class="text-xs text-charcoal/50 font-serif italic mt-2 px-1">Mature oak canopy reduction</p>
+            </div>
+            <div class="gallery-item reveal-up w-[240px] sm:w-[280px] mt-8 lg:mt-16 rounded-lg overflow-hidden">
+              <img src="images/work-2.jpg" alt="Precision pruning cut on branch collar" class="w-full h-64 object-cover" loading="lazy">
+              <p class="text-xs text-charcoal/50 font-serif italic mt-2">Precision collar cut</p>
+            </div>
+            <div class="gallery-item polaroid reveal-right w-[260px] sm:w-[300px] rotate-1">
+              <img src="images/work-3.jpg" alt="Aerial view of completed clearance pruning" class="w-full h-48 object-cover" loading="lazy">
+              <p class="text-xs text-charcoal/50 font-serif italic mt-2 px-1">Clearance pruning, Doylestown</p>
+            </div>
+          </div>
+          <!-- Row 2 -->
+          <div class="flex flex-wrap gap-6 lg:gap-8 justify-center items-start">
+            <div class="gallery-item reveal-left w-[220px] sm:w-[260px] rotate-1 rounded-lg overflow-hidden">
+              <img src="images/work-4.jpg" alt="Young tree structural pruning training" class="w-full h-56 object-cover" loading="lazy">
+              <p class="text-xs text-charcoal/50 font-serif italic mt-2">Structural training, young maple</p>
+            </div>
+            <div class="gallery-item polaroid reveal-up w-[300px] sm:w-[340px] -rotate-1 -mt-4">
+              <img src="images/work-5.jpg" alt="Full tree removal in residential setting" class="w-full h-56 object-cover" loading="lazy">
+              <p class="text-xs text-charcoal/50 font-serif italic mt-2 px-1">Controlled removal, Warrington</p>
+            </div>
+            <div class="gallery-item reveal-right w-[200px] sm:w-[240px] rotate-2 mt-6 rounded-lg overflow-hidden">
+              <img src="images/work-6.jpg" alt="Preserved heritage tree with support cabling" class="w-full h-52 object-cover" loading="lazy">
+              <p class="text-xs text-charcoal/50 font-serif italic mt-2">Heritage tree preservation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         WHY MORVIN
+         ============================================ -->
+    <section id="why-morvin" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-cream" aria-label="Why choose Morvin Tree Pruning">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-14 reveal-up">
+          <p class="overline mb-3">Our Difference</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-charcoal leading-tight">Why Morvin Tree Pruning</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="reveal-up">
+            <div class="w-10 h-10 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z"/></svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold italic text-charcoal mb-2">Pruning Specialists, Not Just Another Removal Company</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              With 15 years of experience across all domains of tree care, owner Jack Morvin chose to specialize in what he's most passionate about&mdash;the art and science of expert pruning.
+            </p>
+          </div>
+
+          <div class="reveal-up">
+            <div class="w-10 h-10 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold italic text-charcoal mb-2">Every Cut Has a Documented Reason</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              Our proposals use goal-oriented prescriptions that specifically describe where, why, and how cuts are to be made. Full transparency, every time.
+            </p>
+          </div>
+
+          <div class="reveal-up">
+            <div class="w-10 h-10 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold italic text-charcoal mb-2">Weekly BCMA Training</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              We provide weekly educational meetings with Board Certified Master Arborist Monika D. Buczko of Redwood Consulting Arborists to guarantee the most accurate tree care information.
+            </p>
+          </div>
+
+          <div class="reveal-up">
+            <div class="w-10 h-10 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold italic text-charcoal mb-2">Trees Are Assets, Not Liabilities</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              The rate at which trees are being removed in our area is staggering. We use systematic risk assessment to ensure these magnificent structures remain whenever possible.
+            </p>
+          </div>
+
+          <div class="reveal-up">
+            <div class="w-10 h-10 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17l-5.1-5.1m0 0L11.42 4.97m-5.1 5.1H21M3 3v18"/></svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold italic text-charcoal mb-2">Goal-Oriented C.A.S.H. Framework</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              Our proprietary Containment, Aesthetics, Safety, and Health framework ensures every engagement has clearly defined objectives&mdash;no guesswork, no unnecessary work.
+            </p>
+          </div>
+
+          <div class="reveal-up">
+            <div class="w-10 h-10 rounded-full bg-sage/10 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5 text-sage" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            </div>
+            <h3 class="font-serif text-lg font-semibold italic text-charcoal mb-2">Strategically Built for Pruning</h3>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light">
+              All trucks are strategically sized and outfitted specifically for pruning operations&mdash;delivering the best service at the most affordable price. Fully insured, bonded, with full workers' comp.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         CREDENTIALS
+         ============================================ -->
+    <section id="credentials" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-warm-white overflow-hidden" aria-label="Credentials and certifications">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          <!-- Left: Portrait -->
+          <div class="relative w-full lg:w-[45%] reveal-left">
+            <div class="relative">
+              <img src="images/arbclimber.png"
+                   alt="Jack Morvin, ISA Certified Arborist, climbing a large tree"
+                   class="w-full max-w-md mx-auto lg:mx-0 rounded-lg shadow-2xl object-cover"
+                   loading="lazy"
+                   style="aspect-ratio: 3/4;">
+              <!-- Overlapping quote -->
+              <div class="absolute -bottom-8 -right-4 lg:-right-12 bg-white rounded-lg shadow-lg p-6 max-w-[280px] z-10">
+                <p class="font-serif text-lg italic text-charcoal leading-snug">
+                  "A good arborist reads the tree before picking up a saw."
+                </p>
+                <p class="font-sans text-[10px] tracking-[3px] uppercase text-gold mt-3">Jack Morvin</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Credentials -->
+          <div class="w-full lg:w-[55%] reveal-right">
+            <p class="overline mb-3">About</p>
+            <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold italic text-charcoal leading-tight mb-6">Jack Morvin</h2>
+            <p class="text-charcoal/60 text-sm leading-relaxed font-sans font-light mb-8">
+              With 15 years of experience across all domains of tree care&mdash;from extremely technical removals and utility-line work to liquid services&mdash;Jack chose to specialize in the one discipline he's most passionate about: expert pruning. He holds ISA Certified Arborist and CTSP credentials, follows the strictest interpretations of ANSI A300 standards, and meets weekly with Board Certified Master Arborist Monika D. Buczko of Redwood Consulting Arborists to ensure his team delivers the most accurate, up-to-date tree care available.
+            </p>
+
+            <div class="space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans font-medium text-sm text-charcoal">ISA Certified Arborist</p>
+                  <p class="font-sans font-light text-xs text-charcoal/50">International Society of Arboriculture</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans font-medium text-sm text-charcoal">ANSI A300 Standards Compliant</p>
+                  <p class="font-sans font-light text-xs text-charcoal/50">American National Standards Institute</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans font-medium text-sm text-charcoal">PA Pesticide License PD-2343A</p>
+                  <p class="font-sans font-light text-xs text-charcoal/50">Pennsylvania Department of Agriculture</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans font-medium text-sm text-charcoal">Certified Treecare Safety Professional (CTSP 02814)</p>
+                  <p class="font-sans font-light text-xs text-charcoal/50">Tree Care Industry Association</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-8 h-8 rounded-full bg-sage/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                </div>
+                <div>
+                  <p class="font-sans font-medium text-sm text-charcoal">Weekly Training with Monika D. Buczko</p>
+                  <p class="font-sans font-light text-xs text-charcoal/50">BCMA, RCA, CTSP, TRAQ, TPAQ &mdash; Redwood Consulting Arborists</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         TESTIMONIALS
+         ============================================ -->
+    <section id="testimonials" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-cream" aria-label="Client testimonials"
+             x-data="{ current: 0 }">
+      <div class="max-w-4xl mx-auto text-center relative">
+        <div class="mb-14 reveal-up">
+          <p class="overline mb-3">Testimonials</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-charcoal leading-tight">Kind Words</h2>
+        </div>
+
+        <div class="relative min-h-[280px] sm:min-h-[240px] flex items-center justify-center reveal-up">
+          <!-- Decorative quote -->
+          <span class="quote-mark select-none" aria-hidden="true">&ldquo;</span>
+
+          <template x-for="(t, i) in testimonials" :key="i">
+            <div class="absolute inset-0 flex flex-col items-center justify-center px-4 transition-opacity duration-700"
+                 :class="current === i ? 'opacity-100 z-10' : 'opacity-0 z-0'"
+                 role="group"
+                 :aria-label="'Testimonial ' + (i+1) + ' of ' + testimonials.length"
+                 :aria-hidden="current !== i">
+              <blockquote class="font-serif text-lg sm:text-xl lg:text-2xl italic text-charcoal leading-relaxed max-w-2xl">
+                <span x-text="'\u201C' + t.quote + '\u201D'"></span>
+              </blockquote>
+              <cite class="block mt-6 font-sans text-[11px] tracking-[3px] uppercase text-gold not-italic" x-text="t.who"></cite>
+            </div>
+          </template>
+        </div>
+
+        <!-- Navigation dots -->
+        <div class="flex items-center justify-center gap-3 mt-10" role="tablist" aria-label="Testimonial navigation">
+          <template x-for="(t, i) in testimonials" :key="'dot-'+i">
+            <button class="w-2.5 h-2.5 rounded-full transition-all duration-300 cursor-pointer"
+                    :class="current === i ? 'bg-gold scale-125' : 'bg-charcoal/20 hover:bg-charcoal/40'"
+                    @click="current = i"
+                    :aria-label="'Show testimonial ' + (i+1)"
+                    :aria-selected="current === i"
+                    role="tab">
+            </button>
+          </template>
+        </div>
+      </div>
+
+      <!-- Auto-cycle -->
+      <template x-effect="
+        let timer = setInterval(() => { current = (current + 1) % testimonials.length }, 7000);
+        return () => clearInterval(timer);
+      "></template>
+    </section>
+
+    <!-- ============================================
+         BLOG / INSIGHTS
+         ============================================ -->
+    <section id="insights" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-warm-ivory" aria-label="Arborist insights">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-14 reveal-up">
+          <p class="overline mb-3">Arborist Insights</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-charcoal leading-tight">Knowledge for Better Trees</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- Article 1: C.A.S.H. Framework -->
+          <article class="blog-card reveal-up" role="article">
+            <div class="overflow-hidden">
+              <img src="images/trimming.png"
+                   alt="Arborist performing goal-oriented pruning using the C.A.S.H. framework"
+                   class="w-full h-52 object-cover transition-transform duration-500 hover:scale-105"
+                   loading="lazy">
+            </div>
+            <div class="p-6">
+              <span class="credential-badge inline-block mb-3">Arborist Education</span>
+              <h3 class="font-serif text-xl font-semibold italic text-charcoal leading-snug mb-2">Understanding C.A.S.H. &mdash; The 4 Goals of Professional Pruning</h3>
+              <p class="font-sans text-sm text-charcoal/55 font-light leading-relaxed mb-4">
+                Containment, Aesthetics, Safety, and Health. Learn how our goal-oriented framework ensures every cut has a documented purpose&mdash;and saves you money.
+              </p>
+              <a href="insights.html" class="font-sans text-xs font-medium tracking-wider uppercase text-gold hover:text-dark-sage transition-colors cursor-pointer">
+                Read
+                <svg class="w-3.5 h-3.5 inline ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 2: Dormancy Pruning -->
+          <article class="blog-card reveal-up" role="article">
+            <div class="overflow-hidden">
+              <img src="images/cert-arborist.jpg"
+                   alt="Dormant tree canopy visible in fall, ideal timing for pruning"
+                   class="w-full h-52 object-cover transition-transform duration-500 hover:scale-105"
+                   loading="lazy">
+            </div>
+            <div class="p-6">
+              <span class="credential-badge inline-block mb-3">Seasonal Care</span>
+              <h3 class="font-serif text-xl font-semibold italic text-charcoal leading-snug mb-2">Why Fall &amp; Winter Are the Best Times to Prune</h3>
+              <p class="font-sans text-sm text-charcoal/55 font-light leading-relaxed mb-4">
+                During dormancy, pruning is less stressful for trees&mdash;less disease risk, better canopy visibility, firmer soil for equipment, and ideal working temperatures.
+              </p>
+              <a href="insights.html" class="font-sans text-xs font-medium tracking-wider uppercase text-gold hover:text-dark-sage transition-colors cursor-pointer">
+                Read
+                <svg class="w-3.5 h-3.5 inline ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Article 3: When to Save a Tree -->
+          <article class="blog-card reveal-up" role="article">
+            <div class="overflow-hidden">
+              <img src="images/delaware-water-gap.jpg"
+                   alt="Mature heritage tree preserved through expert arborist care"
+                   class="w-full h-52 object-cover transition-transform duration-500 hover:scale-105"
+                   loading="lazy">
+            </div>
+            <div class="p-6">
+              <span class="credential-badge inline-block mb-3">Tree Preservation</span>
+              <h3 class="font-serif text-xl font-semibold italic text-charcoal leading-snug mb-2">When to Save a Tree: Why Removal Isn't Always the Answer</h3>
+              <p class="font-sans text-sm text-charcoal/55 font-light leading-relaxed mb-4">
+                The rate at which trees are being removed is staggering. Learn how systematic risk assessment can determine when a tree can&mdash;and should&mdash;be preserved.
+              </p>
+              <a href="insights.html" class="font-sans text-xs font-medium tracking-wider uppercase text-gold hover:text-dark-sage transition-colors cursor-pointer">
+                Read
+                <svg class="w-3.5 h-3.5 inline ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         CONTACT
+         ============================================ -->
+    <section id="contact" class="py-20 lg:py-32 px-6 lg:px-16 xl:px-24 bg-charcoal" aria-label="Contact us">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-14 reveal-up">
+          <p class="overline mb-3">Get in Touch</p>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold italic text-white leading-tight">Let's Talk</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <!-- Left: Contact info -->
+          <div class="reveal-left">
+            <p class="text-white/60 text-sm leading-relaxed font-sans font-light mb-10">
+              Whether you need a second opinion, emergency storm-damage response, or a long-term care plan for your property's trees, we are here. Consultations are always free.
+            </p>
+
+            <div class="space-y-6">
+              <a href="tel:2156808829" class="flex items-center gap-4 group cursor-pointer">
+                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-sage/20 transition-colors">
+                  <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+                </div>
+                <div>
+                  <p class="text-white font-sans text-sm font-medium">215-680-8829</p>
+                  <p class="text-white/40 font-sans text-xs">Call or text</p>
+                </div>
+              </a>
+
+              <a href="mailto:morvintree@gmail.com" class="flex items-center gap-4 group cursor-pointer">
+                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-sage/20 transition-colors">
+                  <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+                </div>
+                <div>
+                  <p class="text-white font-sans text-sm font-medium">morvintree@gmail.com</p>
+                  <p class="text-white/40 font-sans text-xs">Email anytime</p>
+                </div>
+              </a>
+
+              <div class="flex items-center gap-4">
+                <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center">
+                  <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+                </div>
+                <div>
+                  <p class="text-white font-sans text-sm font-medium">102 Harvey Ave</p>
+                  <p class="text-white/40 font-sans text-xs">Doylestown, PA 18901</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <div class="reveal-right">
+            <form @submit.prevent="submitForm()" novalidate>
+              <div class="float-field">
+                <input type="text" id="form-name" placeholder=" " required aria-label="Your name" autocomplete="name">
+                <label for="form-name">Your Name</label>
+              </div>
+              <div class="float-field">
+                <input type="tel" id="form-phone" placeholder=" " required aria-label="Phone number" autocomplete="tel">
+                <label for="form-phone">Phone Number</label>
+              </div>
+              <div class="float-field">
+                <input type="email" id="form-email" placeholder=" " aria-label="Email address" autocomplete="email">
+                <label for="form-email">Email (optional)</label>
+              </div>
+              <div class="float-field">
+                <textarea id="form-message" placeholder=" " rows="3" aria-label="Tell us about your trees" style="resize: none;"></textarea>
+                <label for="form-message">Tell us about your trees</label>
+              </div>
+              <button type="submit"
+                      class="bg-gold hover:bg-gold/90 text-white font-sans font-medium text-sm tracking-wider uppercase px-10 py-4 rounded transition-colors duration-300 cursor-pointer w-full sm:w-auto">
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+         SERVICE AREA
+         ============================================ -->
+    <section id="service-area" class="py-16 px-6 lg:px-16 xl:px-24 bg-cream" aria-label="Service area">
+      <div class="max-w-5xl mx-auto text-center reveal-up">
+        <p class="overline mb-4">Proudly Serving</p>
+        <p class="font-serif text-lg sm:text-xl lg:text-2xl italic text-charcoal/70 leading-relaxed">
+          <span>Doylestown</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>Jamison</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>Warrington</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>Furlong</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>Chalfont</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>New Britain</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>New Hope</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>Warminster</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>Huntingdon Valley</span>
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-gold mx-3 align-middle" aria-hidden="true"></span>
+          <span>Southampton</span>
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================
+       FOOTER
+       ============================================ -->
+  <footer class="bg-charcoal border-t-2 border-sage py-12 px-6 lg:px-16 xl:px-24 pb-28 md:pb-12" role="contentinfo">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex items-center gap-3">
+        <img src="images/logo-tree-only.svg" alt="" class="h-10 w-auto" aria-hidden="true">
+        <span class="font-serif text-xl font-semibold text-white tracking-wide">Morvin Tree Pruning</span>
+      </div>
+      <nav class="flex items-center gap-6 flex-wrap justify-center" aria-label="Footer navigation">
+        <a href="#services" class="text-white/50 hover:text-white text-xs font-sans tracking-wider uppercase transition-colors cursor-pointer" @click.prevent="scrollTo('services')">Services</a>
+        <a href="#credentials" class="text-white/50 hover:text-white text-xs font-sans tracking-wider uppercase transition-colors cursor-pointer" @click.prevent="scrollTo('credentials')">About</a>
+        <a href="#testimonials" class="text-white/50 hover:text-white text-xs font-sans tracking-wider uppercase transition-colors cursor-pointer" @click.prevent="scrollTo('testimonials')">Reviews</a>
+        <a href="#insights" class="text-white/50 hover:text-white text-xs font-sans tracking-wider uppercase transition-colors cursor-pointer" @click.prevent="scrollTo('insights')">Insights</a>
+        <a href="#contact" class="text-white/50 hover:text-white text-xs font-sans tracking-wider uppercase transition-colors cursor-pointer" @click.prevent="scrollTo('contact')">Contact</a>
+      </nav>
+      <p class="text-white/30 text-xs font-sans">&copy; 2026 Morvin Tree Pruning. All rights reserved.</p>
+    </div>
+  </footer>
+
+  </div><!-- end .page-wrapper -->
+
+  <!-- MOBILE FIXED HEADER -->
+  <div class="mobile-fixed-header flex md:hidden" style="position:fixed !important;top:0 !important;left:0 !important;right:0 !important;z-index:9998 !important;flex-direction:column !important;">
+    <div style="background:rgba(184,150,46,0.95);padding:6px 12px;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <img src="images/logo-tree-only.svg" alt="" style="height:24px;width:auto;">
+        <span style="font-family:Montserrat,sans-serif;font-size:0.5rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#2c2c2c;">24/7 Emergency Services</span>
+      </div>
+      <a href="tel:2156808829" style="font-family:Montserrat,sans-serif;font-size:0.5rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:#2c2c2c;text-decoration:none;border:1px solid rgba(44,44,44,0.4);padding:2px 8px;border-radius:2px;">215-680-8829</a>
+    </div>
+    <div class="header-video" style="background-image:url('images/video-thumb.jpg');filter:brightness(1.15);background-color:#000;">
+      <video id="mobileHeaderVideo"
+             src="video/morvin-intro.mp4"
+             muted playsinline preload="metadata"
+             style="width:100%;height:100%;object-fit:cover;object-position:center center;opacity:0;transition:opacity 0.6s ease;position:absolute;inset:0;z-index:1;">
+      </video>
+      <!-- Keyframe slideshow (shown after video ends) -->
+      <div id="keyframeSlideshow">
+        <img id="kfImgA" src="" alt="Tree care highlight">
+        <img id="kfImgB" src="" alt="Tree care highlight">
+      </div>
+      <!-- Pulsing unmute button -->
+      <button id="unmuteBtn" onclick="toggleMobileAudio()" style="position:absolute;bottom:8px;right:8px;z-index:4;width:36px;height:36px;border-radius:50%;background:rgba(0,0,0,0.45);backdrop-filter:blur(4px);border:1.5px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:pulse-ring 2s ease-out infinite;">
+        <svg id="muteIcon" style="width:16px;height:16px;color:white;" fill="currentColor" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        <svg id="volumeIcon" style="width:16px;height:16px;color:white;display:none;" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      </button>
+      <!-- Play button (hidden once video starts) -->
+      <div id="playOverlay" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;position:relative;z-index:2;">
+        <div style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.2);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          <svg style="width:20px;height:20px;color:white;margin-left:2px;" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="header-nav" style="display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#2c2c2c;">
+      <a href="#services" style="color:rgba(255,255,255,0.7);font-family:Montserrat,sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-weight:500;">Services</a>
+      <a href="#gallery" style="color:rgba(255,255,255,0.7);font-family:Montserrat,sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-weight:500;">Work</a>
+      <a href="#credentials" style="color:rgba(255,255,255,0.7);font-family:Montserrat,sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-weight:500;">About</a>
+      <a href="#testimonials" style="color:rgba(255,255,255,0.7);font-family:Montserrat,sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-weight:500;">Reviews</a>
+      <a href="#insights" style="color:rgba(255,255,255,0.7);font-family:Montserrat,sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-weight:500;">Insights</a>
+      <a href="#contact" style="color:#7a9e7e;font-family:Montserrat,sans-serif;font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;font-weight:500;">Estimate</a>
+    </div>
+  </div>
+
+  <!-- MOBILE BOTTOM BAR -->
+  <div class="mobile-bar flex md:hidden" role="navigation" aria-label="Mobile quick actions">
+    <a href="tel:2156808829" class="flex-1 flex items-center justify-center gap-2 py-4 text-white font-sans text-xs font-medium tracking-wider uppercase cursor-pointer">
+      <svg class="w-4 h-4 text-sage" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+      Call Now
+    </a>
+    <div class="w-px bg-white/10 my-2"></div>
+    <a href="#contact" class="flex-1 flex items-center justify-center gap-2 py-4 text-white font-sans text-xs font-medium tracking-wider uppercase cursor-pointer" @click.prevent="scrollTo('contact')">
+      <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+      Free Estimate
+    </a>
+  </div>
+
+<script>
+// --- Mobile video autoplay + unmute ---
+var mobileVideoMuted = true;
+var pulseKilled = false;
+
+function toggleMobileAudio() {
+  var vid = document.getElementById('mobileHeaderVideo');
+  var muteIcon = document.getElementById('muteIcon');
+  var volIcon = document.getElementById('volumeIcon');
+  var btn = document.getElementById('unmuteBtn');
+  if (!vid) return;
+  mobileVideoMuted = !mobileVideoMuted;
+  vid.muted = mobileVideoMuted;
+  muteIcon.style.display = mobileVideoMuted ? 'block' : 'none';
+  volIcon.style.display = mobileVideoMuted ? 'none' : 'block';
+  if (!mobileVideoMuted) {
+    btn.style.animation = 'none';
+    pulseKilled = true;
+  }
+}
+
+// --- Shared keyframe slideshow helpers ---
+var KF_PATHS = [];
+for (var _i = 1; _i <= 22; _i++) {
+  KF_PATHS.push('video/extracted/keyframe-' + String(_i).padStart(3, '0') + '.jpg');
+}
+var KB_CLASSES = ['kb-zoom-in-tl', 'kb-zoom-in-tr', 'kb-zoom-in-bl',
+                  'kb-zoom-out-tl', 'kb-zoom-out-tr', 'kb-zoom-out-bl'];
+
+function shuffleArray(arr) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+  }
+  return arr;
+}
+
+function pickKenBurns(exclude) {
+  var choices = KB_CLASSES.filter(function(c) { return c !== exclude; });
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
+// --- Desktop slideshow + video ---
+function makeSlideshow(containerEl, imgAEl, imgBEl) {
+  containerEl.style.display = 'block';
+  var queue = shuffleArray(KF_PATHS.slice());
+  var activeSlot = 'A';
+  var lastKB = '';
+  var firstKB = pickKenBurns('');
+  lastKB = firstKB;
+  imgAEl.src = queue.shift();
+  imgAEl.className = firstKB;
+  imgAEl.style.opacity = '1';
+  return setInterval(function() {
+    if (queue.length === 0) queue = shuffleArray(KF_PATHS.slice());
+    var nextSrc = queue.shift();
+    var nextKB = pickKenBurns(lastKB);
+    lastKB = nextKB;
+    var incoming = activeSlot === 'A' ? imgBEl : imgAEl;
+    var outgoing  = activeSlot === 'A' ? imgAEl : imgBEl;
+    activeSlot = activeSlot === 'A' ? 'B' : 'A';
+    incoming.className = '';
+    incoming.src = nextSrc;
+    void incoming.offsetWidth;
+    incoming.className = nextKB;
+    incoming.style.opacity = '1';
+    outgoing.style.opacity = '0';
+  }, 4000);
+}
+
+var desktopVideoPlaying = false;
+var desktopAudioOnly = false;
+
+function desktopPlay() {
+  var vid = document.getElementById('desktopHeroVideo');
+  var wrap = document.getElementById('desktopVideoWrap');
+  var btns = document.getElementById('heroMediaBtns');
+  if (!vid || !wrap) return;
+  wrap.style.display = 'flex';
+  vid.muted = false;
+  vid.play().catch(function() { vid.muted = true; vid.play(); });
+  desktopVideoPlaying = true;
+  if (btns) btns.style.display = 'none';
+  vid.addEventListener('ended', function() {
+    wrap.style.display = 'none';
+    if (btns) btns.style.display = 'flex';
+    desktopVideoPlaying = false;
+  }, { once: true });
+}
+
+function desktopSound() {
+  var vid = document.getElementById('desktopHeroVideo');
+  var btn = document.getElementById('desktopSoundBtn');
+  if (!vid) return;
+  if (!desktopAudioOnly) {
+    vid.muted = false;
+    vid.play().catch(function() {});
+    desktopAudioOnly = true;
+    if (btn) btn.style.borderColor = 'rgba(122,158,126,0.8)';
+  } else {
+    vid.pause();
+    vid.currentTime = 0;
+    vid.muted = true;
+    desktopAudioOnly = false;
+    if (btn) btn.style.borderColor = '';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.innerWidth <= 768) return;
+  var container = document.getElementById('desktopKeyframeSlideshow');
+  var imgA = document.getElementById('dkfImgA');
+  var imgB = document.getElementById('dkfImgB');
+  if (container && imgA && imgB) makeSlideshow(container, imgA, imgB);
+});
+
+// --- Desktop nav sticky on scroll ---
+(function() {
+  if (window.innerWidth <= 768) return;
+  var nav = document.getElementById('heroDesktopNav');
+  var hero = document.querySelector('.hero-video-zone');
+  if (!nav || !hero) return;
+
+  var isFixed = false;
+  var navWave = document.getElementById('navWaveSvg');
+
+  function updateNavSticky() {
+    var heroRect = hero.getBoundingClientRect();
+    var navH = nav.offsetHeight;
+    var shouldFix = heroRect.bottom <= navH;
+
+    if (shouldFix && !isFixed) {
+      nav.style.position = 'fixed';
+      nav.style.top = '0';
+      nav.style.bottom = 'auto';
+      nav.style.zIndex = '9997';
+      if (navWave) navWave.style.display = 'none';
+      isFixed = true;
+    } else if (!shouldFix && isFixed) {
+      nav.style.position = 'absolute';
+      nav.style.top = 'auto';
+      nav.style.bottom = '0';
+      nav.style.zIndex = '20';
+      if (navWave) navWave.style.display = '';
+      isFixed = false;
+    }
+  }
+
+  window.addEventListener('scroll', updateNavSticky, { passive: true });
+  updateNavSticky();
+})();
+
+(function() {
+  if (window.innerWidth > 768) return;
+
+  var slideshowStarted = false;
+  var slideshowInterval = null;
+  var fallbackTimeoutId = null;
+
+  function startKeyframeSlideshow() {
+    if (slideshowStarted) return;
+    slideshowStarted = true;
+
+    var vid = document.getElementById('mobileHeaderVideo');
+    var container = document.getElementById('keyframeSlideshow');
+    var imgA = document.getElementById('kfImgA');
+    var imgB = document.getElementById('kfImgB');
+    var unmuteBtn = document.getElementById('unmuteBtn');
+    if (!container || !imgA || !imgB) return;
+
+    // Fade out video, hide unmute button
+    if (vid) vid.style.opacity = '0';
+    if (unmuteBtn) unmuteBtn.style.display = 'none';
+
+    // Show slideshow container
+    container.style.display = 'block';
+
+    // Build shuffled queue
+    var queue = shuffleArray(KF_PATHS.slice());
+    var activeSlot = 'A';
+    var lastKB = '';
+
+    // Load first frame
+    var firstKB = pickKenBurns('');
+    lastKB = firstKB;
+    imgA.src = queue.shift();
+    imgA.className = firstKB;
+    imgA.style.opacity = '1';
+
+    function advanceSlide() {
+      if (queue.length === 0) {
+        queue = shuffleArray(KF_PATHS.slice());
+      }
+      var nextSrc = queue.shift();
+      var nextKB = pickKenBurns(lastKB);
+      lastKB = nextKB;
+
+      var incoming, outgoing;
+      if (activeSlot === 'A') {
+        incoming = imgB;
+        outgoing = imgA;
+        activeSlot = 'B';
+      } else {
+        incoming = imgA;
+        outgoing = imgB;
+        activeSlot = 'A';
+      }
+
+      // Remove old KB class, set new src, force reflow, apply new KB class
+      incoming.className = '';
+      incoming.src = nextSrc;
+      void incoming.offsetWidth; // force reflow
+      incoming.className = nextKB;
+
+      // Crossfade
+      incoming.style.opacity = '1';
+      outgoing.style.opacity = '0';
+    }
+
+    slideshowInterval = setInterval(advanceSlide, 4000);
+  }
+
+  // Teardown on resize to desktop
+  window.addEventListener('resize', function() {
+    if (window.innerWidth > 768 && slideshowInterval) {
+      clearInterval(slideshowInterval);
+      slideshowInterval = null;
+      var container = document.getElementById('keyframeSlideshow');
+      if (container) container.style.display = 'none';
+    }
+  });
+
+  // Autoplay after 5s
+  var vid = document.getElementById('mobileHeaderVideo');
+  var playOverlay = document.getElementById('playOverlay');
+  var unmuteBtn = document.getElementById('unmuteBtn');
+
+  if (vid) {
+    // Hide unmute button until video starts
+    unmuteBtn.style.display = 'none';
+
+    setTimeout(function() {
+      // Skip slideshow hooks if user prefers reduced motion
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (!reducedMotion) {
+        vid.addEventListener('ended', function() {
+          if (fallbackTimeoutId) clearTimeout(fallbackTimeoutId);
+          startKeyframeSlideshow();
+        });
+      }
+
+      vid.play().then(function() {
+        vid.style.opacity = '1';
+        if (playOverlay) playOverlay.style.display = 'none';
+        unmuteBtn.style.display = 'flex';
+
+        // Fallback: if video.ended never fires
+        if (!reducedMotion) {
+          var dur = isFinite(vid.duration) ? vid.duration * 1000 : 10000;
+          fallbackTimeoutId = setTimeout(function() {
+            startKeyframeSlideshow();
+          }, dur + 2000);
+        }
+      }).catch(function() {
+        // Autoplay blocked — start slideshow immediately
+        if (!reducedMotion) {
+          startKeyframeSlideshow();
+        }
+      });
+    }, 5000);
+
+    // Stop pulse on first scroll
+    var scrolledOnce = false;
+    window.addEventListener('scroll', function() {
+      if (!scrolledOnce && !pulseKilled) {
+        scrolledOnce = true;
+        unmuteBtn.style.animation = 'none';
+      }
+    }, { passive: true });
+  }
+
+  const video = document.querySelector('.mobile-fixed-header .header-video');
+  const wrapper = document.querySelector('.page-wrapper');
+  if (!video || !wrapper) return;
+
+  const vw = window.innerWidth;
+  const fullH = vw * 9 / 16;        // full 16:9 height
+  const minH = fullH * 0.78;         // shrink down to ~78% (subtle)
+  const scrollRange = 150;           // pixels of scroll to complete the shrink
+
+  video.style.height = fullH + 'px';
+
+  function updatePadding(h) {
+    // emergency bar ~30px + video + nav ~36px
+    wrapper.style.paddingTop = (30 + h + 36) + 'px';
+  }
+  updatePadding(fullH);
+
+  let ticking = false;
+  window.addEventListener('scroll', function() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        const t = Math.min(window.scrollY / scrollRange, 1);
+        const h = fullH - (fullH - minH) * t;
+        video.style.height = h + 'px';
+        updatePadding(h);
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }, { passive: true });
+})();
+</script>
+
+<script>
+  /* ===========================================
+     ALPINE.JS APP
+     =========================================== */
+  function mtpApp() {
+    return {
+      // --- State ---
+      heroPlaying: false,
+      heroMuted: true,
+      mobileMenuOpen: false,
+
+      services: [
+        { title: 'Health & Safety Pruning', kicker: 'Biology + risk mitigation', desc: 'Science-based pruning to remove deadwood and improve structural balance.', image: 'images/morvin-removal.jpg' },
+        { title: 'Aesthetic Pruning', kicker: 'Visual form and seasonal shape', desc: 'Pruning to improve natural form and curb appeal.', image: 'images/morvin-aesthetic.jpg' },
+        { title: 'Structure Pruning', kicker: 'Young tree development', desc: 'Biomechanics-based approach for favorable structure.', image: 'images/morvin-structure.jpg' },
+        { title: 'Clearance Pruning', kicker: 'Infrastructure protection', desc: 'Control canopy near homes and utility lines.', image: 'images/morvin-climber.jpg' },
+        { title: 'Tree Removal', kicker: 'When removal is necessary', desc: 'Safe removals with risk-assessment-first mindset.', image: 'images/morvin-canopy.jpg' },
+        { title: 'Tree Preservation', kicker: 'Decline-stage care', desc: 'Extend safe lifespan of trees in decline.', image: 'images/morvin-preservation.jpg' },
+      ],
+
+      allServices: ['C.A.S.H. Pruning', 'Structure Pruning', 'Health & Safety Pruning', 'Aesthetic Pruning', 'Clearance Pruning', 'Bush & Shrub Trimming', 'Tree Removal', 'Stump Grinding', 'Emergency Service', 'Storm Damage'],
+      selectedService: 'Health & Safety Pruning',
+      lead: { name: '', phone: '', email: '' },
+
+      testimonials: [
+        { quote: 'Jack the owner was contacted with our concerns regarding our 4 Maples. We were not wanting them removed, but thinned out and shaped. He was prompt in submitting the detailed project. Jack showed up with his team of 5 and explained the project to them. They were professional and respectful. Clean up was impeccable.', who: 'Liz M. \u2014 Warminster, PA' },
+        { quote: 'The team was straightforward about what needed immediate attention and what could wait. We got exactly the service we discussed \u2014 no surprise charges, no unnecessary upselling.', who: 'Homeowner \u2014 Jamison, PA' },
+        { quote: 'We wanted informed decisions, not sales pressure. Morvin provided practical options, explained the science behind each recommendation, and followed through cleanly.', who: 'Homeowner \u2014 New Britain, PA' },
+        { quote: 'After storm damage, Morvin handled emergency work quickly and safely. Communication stayed clear throughout the job. They truly care about the trees, not just the paycheck.', who: 'Property Manager \u2014 Warrington, PA' },
+      ],
+
+      // --- Hero video ---
+      playHero() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const v = this.$refs.heroVideo;
+        if (v) {
+          v.play().catch(() => {});
+          this.heroPlaying = true;
+        }
+      },
+      pauseHero() {
+        const v = this.$refs.heroVideo;
+        if (v) {
+          v.pause();
+          this.heroPlaying = false;
+        }
+      },
+      toggleHero() {
+        if (this.heroPlaying) {
+          this.pauseHero();
+        } else {
+          this.playHero();
+        }
+      },
+      toggleMute() {
+        const v = this.$refs.heroVideo;
+        if (v) {
+          v.muted = !v.muted;
+          this.heroMuted = v.muted;
+        }
+      },
+
+      // --- Navigation ---
+      scrollTo(id) {
+        const el = document.getElementById(id);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      },
+
+      // --- Form ---
+      submitForm() {
+        alert('Thank you! We will be in touch within 24 hours.');
+      },
+      submitHeroForm(service) {
+        alert('Thank you for your interest in ' + (service || 'our services') + '! We will be in touch within 24 hours.');
+      },
+
+      // --- Init ---
+      init() {
+        // No chapter tracking needed
+      },
+    };
+  }
+
+  /* ===========================================
+     GSAP ANIMATIONS
+     =========================================== */
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Reveal up
+    gsap.utils.toArray('.reveal-up').forEach(el => {
+      gsap.to(el, {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        }
+      });
+    });
+
+    // Reveal left
+    gsap.utils.toArray('.reveal-left').forEach(el => {
+      gsap.to(el, {
+        x: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        }
+      });
+    });
+
+    // Reveal right
+    gsap.utils.toArray('.reveal-right').forEach(el => {
+      gsap.to(el, {
+        x: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 88%',
+          toggleActions: 'play none none none',
+        }
+      });
+    });
+
+    // Reveal scale
+    gsap.utils.toArray('.reveal-scale').forEach((el, i) => {
+      gsap.to(el, {
+        scale: 1,
+        opacity: 1,
+        duration: 0.7,
+        delay: i * 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          toggleActions: 'play none none none',
+        }
+      });
+    });
+
+    // Parallax on canopy divider
+    const canopyImg = document.querySelector('.canopy-divider img');
+    if (canopyImg) {
+      gsap.to(canopyImg, {
+        yPercent: -15,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.canopy-divider',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        }
+      });
+    }
+
+    // Stat counter animation
+    gsap.utils.toArray('.stat-number').forEach(el => {
+      const target = parseInt(el.dataset.target, 10);
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target,
+        duration: 2,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 85%',
+          toggleActions: 'play none none none',
+        },
+        onUpdate: () => {
+          el.textContent = Math.round(obj.val);
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
