@@ -11,129 +11,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
+  <!-- Tailwind CSS + shared config -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
 
   <!-- Alpine.js -->
   <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/intersect@3.x.x/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            cream: '#faf8f3',
-            'warm-white': '#fffef9',
-            'warm-ivory': '#fff9ef',
-            charcoal: '#2c2c2c',
-            sage: '#7a9e7e',
-            'dark-sage': '#4a6b4e',
-            'light-sage': '#9dc49e',
-            gold: '#b8962e',
-            'light-gold': '#e8c84a',
-            parchment: '#f5f0e8',
-          },
-          fontFamily: {
-            heading: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            body: ['Montserrat', 'sans-serif'],
-          },
-        }
-      }
-    }
-  </script>
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html { font-size: 16px; }
-    body {
-      background-color: #faf8f3;
-      color: #2c2c2c;
-      font-family: 'Montserrat', sans-serif;
-      overflow: hidden;
-      height: 100dvh;
-    }
-    [x-cloak] { display: none !important; }
-
-    .font-heading { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .font-body { font-family: 'Montserrat', sans-serif; }
-
-    .overline {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.62rem; font-weight: 500;
-      letter-spacing: 0.22em; text-transform: uppercase; color: #b8962e;
-    }
-
-    .gold-line { width: 48px; height: 1px; background: #b8962e; }
-
-    .focus-ring:focus-visible { outline: 2px solid #7a9e7e; outline-offset: 2px; }
-
-    /* Card hover */
-    .insight-card {
-      transition: box-shadow 0.35s ease, transform 0.35s ease;
-    }
-    .insight-card:hover {
-      box-shadow: 0 14px 36px rgba(74,107,78,0.1);
-      transform: translateY(-3px);
-    }
-
-    /* Category pill */
-    .cat-pill {
-      transition: all 0.25s ease;
-      border: 1px solid transparent;
-      white-space: nowrap;
-    }
-    .cat-pill.active {
-      border-color: #b8962e;
-      color: #b8962e;
-      background: rgba(184,150,46,0.06);
-    }
-    .cat-pill:not(.active):hover {
-      color: #4a6b4e;
-      border-color: rgba(122,158,126,0.3);
-    }
-
-    /* Image treatment */
-    .insight-img {
-      filter: sepia(6%) brightness(1.03);
-      transition: filter 0.4s ease, transform 0.5s ease;
-    }
-    .insight-card:hover .insight-img {
-      filter: sepia(0%) brightness(1.06);
-      transform: scale(1.04);
-    }
-
-    /* Staggered entrance */
-    .card-enter {
-      opacity: 0;
-      transform: translateY(16px);
-      animation: cardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-    @keyframes cardReveal {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Subtle grain texture overlay */
-    .grain::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      opacity: 0.025;
-      pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 180px;
-    }
-
-    /* Hide scrollbar on category pills container */
-    .cat-scroll::-webkit-scrollbar { display: none; }
-    .cat-scroll { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition-duration: 0s !important; animation-duration: 0s !important; }
-      .card-enter { opacity: 1; transform: none; }
-    }
-  </style>
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/shared.css" />
+  <link rel="stylesheet" href="css/insights.css" />
 </head>
 
 <body x-data="insightsPage()" class="grain flex flex-col h-[100dvh]">
@@ -150,7 +39,7 @@
   <header class="flex-shrink-0 z-50">
     <nav class="border-b border-gold/20 bg-warm-white/88 backdrop-blur-lg" style="-webkit-backdrop-filter:blur(14px);">
       <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 md:px-6 lg:px-8">
-        <a href="./landing.html" class="focus-ring flex items-center gap-2" aria-label="Morvin Tree Pruning - Home">
+        <a href="./index.html" class="focus-ring flex items-center gap-2" aria-label="Morvin Tree Pruning - Home">
           <img src="images/logo-v1-transparent.png" alt="Morvin Tree Pruning" class="h-12 w-auto md:h-14" />
         </a>
         <!-- Mobile menu button -->
@@ -161,23 +50,23 @@
         </button>
         <!-- Desktop Nav -->
         <div class="hidden items-center gap-8 md:flex">
-          <a href="./landing.html#services" class="group relative font-body text-[0.72rem] font-normal uppercase tracking-[0.12em] text-charcoal transition-colors hover:text-dark-sage">Services<span class="absolute -bottom-1 left-0 h-px w-0 bg-sage transition-all duration-300 group-hover:w-full"></span></a>
-          <a href="./landing.html#gallery" class="group relative font-body text-[0.72rem] font-normal uppercase tracking-[0.12em] text-charcoal transition-colors hover:text-dark-sage">Our Work<span class="absolute -bottom-1 left-0 h-px w-0 bg-sage transition-all duration-300 group-hover:w-full"></span></a>
-          <a href="./landing.html#credentials" class="group relative font-body text-[0.72rem] font-normal uppercase tracking-[0.12em] text-charcoal transition-colors hover:text-dark-sage">About<span class="absolute -bottom-1 left-0 h-px w-0 bg-sage transition-all duration-300 group-hover:w-full"></span></a>
-          <a href="./landing.html#testimonials" class="group relative font-body text-[0.72rem] font-normal uppercase tracking-[0.12em] text-charcoal transition-colors hover:text-dark-sage">Reviews<span class="absolute -bottom-1 left-0 h-px w-0 bg-sage transition-all duration-300 group-hover:w-full"></span></a>
+          <a href="./index.html#services" class="group relative font-body text-[0.72rem] font-normal uppercase tracking-[0.12em] text-charcoal transition-colors hover:text-dark-sage">Services<span class="absolute -bottom-1 left-0 h-px w-0 bg-sage transition-all duration-300 group-hover:w-full"></span></a>
+          <a href="./index.html#gallery" class="group relative font-body text-[0.72rem] font-normal uppercase tracking-[0.12em] text-charcoal transition-colors hover:text-dark-sage">Our Work<span class="absolute -bottom-1 left-0 h-px w-0 bg-sage transition-all duration-300 group-hover:w-full"></span></a>
+          <a href="./index.html#credentials" class="group relative font-body text-[0.72rem] font-normal uppercase tracking-[0.12em] text-charcoal transition-colors hover:text-dark-sage">About<span class="absolute -bottom-1 left-0 h-px w-0 bg-sage transition-all duration-300 group-hover:w-full"></span></a>
+          <a href="./index.html#testimonials" class="group relative font-body text-[0.72rem] font-normal uppercase tracking-[0.12em] text-charcoal transition-colors hover:text-dark-sage">Reviews<span class="absolute -bottom-1 left-0 h-px w-0 bg-sage transition-all duration-300 group-hover:w-full"></span></a>
           <a href="./insights.html" class="group relative font-body text-[0.72rem] font-medium uppercase tracking-[0.12em] text-dark-sage">Insights<span class="absolute -bottom-1 left-0 h-px w-full bg-gold"></span></a>
-          <a href="./landing.html#contact" class="focus-ring ml-2 border border-sage px-5 py-2 font-body text-[0.72rem] font-medium uppercase tracking-[0.1em] text-dark-sage transition-all hover:bg-sage hover:text-white">Free Estimate</a>
+          <a href="./index.html#contact" class="focus-ring ml-2 border border-sage px-5 py-2 font-body text-[0.72rem] font-medium uppercase tracking-[0.1em] text-dark-sage transition-all hover:bg-sage hover:text-white">Free Estimate</a>
         </div>
       </div>
       <!-- Mobile Nav -->
       <div x-cloak x-show="menuOpen" x-collapse class="border-t border-gold/15 bg-warm-white px-4 py-4 md:hidden">
         <div class="flex flex-col gap-3">
-          <a href="./landing.html#services" @click="menuOpen=false" class="focus-ring py-2 font-body text-sm uppercase tracking-[0.08em] text-charcoal">Services</a>
-          <a href="./landing.html#gallery" @click="menuOpen=false" class="focus-ring py-2 font-body text-sm uppercase tracking-[0.08em] text-charcoal">Our Work</a>
-          <a href="./landing.html#credentials" @click="menuOpen=false" class="focus-ring py-2 font-body text-sm uppercase tracking-[0.08em] text-charcoal">About</a>
-          <a href="./landing.html#testimonials" @click="menuOpen=false" class="focus-ring py-2 font-body text-sm uppercase tracking-[0.08em] text-charcoal">Reviews</a>
+          <a href="./index.html#services" @click="menuOpen=false" class="focus-ring py-2 font-body text-sm uppercase tracking-[0.08em] text-charcoal">Services</a>
+          <a href="./index.html#gallery" @click="menuOpen=false" class="focus-ring py-2 font-body text-sm uppercase tracking-[0.08em] text-charcoal">Our Work</a>
+          <a href="./index.html#credentials" @click="menuOpen=false" class="focus-ring py-2 font-body text-sm uppercase tracking-[0.08em] text-charcoal">About</a>
+          <a href="./index.html#testimonials" @click="menuOpen=false" class="focus-ring py-2 font-body text-sm uppercase tracking-[0.08em] text-charcoal">Reviews</a>
           <a href="./insights.html" class="focus-ring py-2 font-body text-sm font-medium uppercase tracking-[0.08em] text-dark-sage">Insights</a>
-          <a href="./landing.html#contact" @click="menuOpen=false" class="focus-ring mt-1 border border-sage px-4 py-3 text-center font-body text-sm font-medium uppercase tracking-[0.1em] text-dark-sage transition-all hover:bg-sage hover:text-white">Free Estimate</a>
+          <a href="./index.html#contact" @click="menuOpen=false" class="focus-ring mt-1 border border-sage px-4 py-3 text-center font-body text-sm font-medium uppercase tracking-[0.1em] text-dark-sage transition-all hover:bg-sage hover:text-white">Free Estimate</a>
         </div>
       </div>
     </nav>
@@ -348,7 +237,7 @@
   <div class="fixed inset-x-0 bottom-0 z-40 border-t border-gold/20 bg-warm-white/95 p-2 backdrop-blur-lg md:hidden">
     <div class="mx-auto flex max-w-7xl gap-2">
       <a href="tel:2156808829" class="focus-ring flex-1 rounded-lg bg-sage px-4 py-2.5 text-center font-body text-[0.72rem] font-medium uppercase tracking-[0.08em] text-white">Call Now</a>
-      <a href="./landing.html#contact" class="focus-ring flex-1 rounded-lg border border-gold/30 px-4 py-2.5 text-center font-body text-[0.72rem] font-medium uppercase tracking-[0.08em] text-charcoal">Free Estimate</a>
+      <a href="./index.html#contact" class="focus-ring flex-1 rounded-lg border border-gold/30 px-4 py-2.5 text-center font-body text-[0.72rem] font-medium uppercase tracking-[0.08em] text-charcoal">Free Estimate</a>
     </div>
   </div>
 
@@ -403,8 +292,8 @@
         get filteredArticles() {
           if (this.activeCategory === 'All') return this.articles;
           return this.articles.filter(a => a.category === this.activeCategory);
-        }
-      }
+        },
+      };
     }
   </script>
 

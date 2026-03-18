@@ -1,0 +1,62 @@
+/* ================================================
+   Morvin Tree Pruning — Insights Hub Styles
+   ================================================ */
+
+body {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* Card hover */
+.insight-card {
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+.insight-card:hover {
+  box-shadow: 0 14px 36px rgba(74,107,78,0.1);
+  transform: translateY(-3px);
+}
+
+/* Category pill */
+.cat-pill {
+  transition: all 0.25s ease;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.cat-pill.active {
+  border-color: #b8962e;
+  color: #b8962e;
+  background: rgba(184,150,46,0.06);
+}
+.cat-pill:not(.active):hover {
+  color: #4a6b4e;
+  border-color: rgba(122,158,126,0.3);
+}
+
+/* Image treatment */
+.insight-img {
+  filter: sepia(6%) brightness(1.03);
+  transition: filter 0.4s ease, transform 0.5s ease;
+}
+.insight-card:hover .insight-img {
+  filter: sepia(0%) brightness(1.06);
+  transform: scale(1.04);
+}
+
+/* Staggered entrance animation */
+.card-enter {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: cardReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cardReveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hide scrollbar on category pills container */
+.cat-scroll::-webkit-scrollbar { display: none; }
+.cat-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .card-enter { opacity: 1; transform: none; }
+}
